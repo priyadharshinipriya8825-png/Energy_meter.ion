@@ -1,0 +1,19 @@
+int sensorPin = A0;
+float current;
+float voltage = 230;  
+float power;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  current = analogRead(sensorPin) * (5.0 / 1023.0);
+  power = current * voltage;
+  
+  Serial.print("Power Usage: ");
+  Serial.print(power);
+  Serial.println(" Watts");
+  
+  delay(2000);
+}
